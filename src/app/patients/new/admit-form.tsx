@@ -3,9 +3,10 @@
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { Card } from "@/components/ui";
+import { admitBody, type VITAL_KEYS } from "@/lib/admit";
 
 // Ranges mirror the API schema in src/lib/patients.ts, which stays the authority.
-const VITALS = [
+const VITALS: { key: (typeof VITAL_KEYS)[number]; label: string; min: number; max: number }[] = [
   { key: "hr", label: "Heart rate (bpm)", min: 20, max: 250 },
   { key: "sbp", label: "Systolic BP (mmHg)", min: 40, max: 300 },
   { key: "dbp", label: "Diastolic BP (mmHg)", min: 20, max: 200 },
@@ -26,24 +27,14 @@ export function AdmitForm() {
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const data = new FormData(e.currentTarget);
-    const str = (k: string) => String(data.get(k) ?? "").trim();
-    const list = (k: string, sep: RegExp) => str(k).split(sep).map((s) => s.trim()).filter(Boolean);
+    const payload = admitBody((k) => String(data.get(k) ?? ""));
     setSaving(true);
     setError(null);
     try {
       const res = await fetch("/api/patients", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name: str("name"),
-          age: Number(str("age")),
-          gender: str("gender"),
-          bloodType: str("bloodType"),
-          chronicConditions: list("chronicConditions", /,/),
-          findings: list("findings", /\n/),
-          // A blank vital is omitted, never sent as 0.
-          vitals: Object.fromEntries(VITALS.filter((v) => str(v.key)).map((v) => [v.key, Number(str(v.key))])),
-        }),
+        body: JSON.stringify(payload),
       });
       const body = await res.json().catch(() => null);
       if (res.ok) return router.push(`/patients/${body.id}`);

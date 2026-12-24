@@ -11,7 +11,8 @@
     "db:seed": "prisma db seed",
     "db:reset": "prisma db push --force-reset && prisma db seed",
     "typecheck": "next typegen && tsc --noEmit",
-    "test": "tsx --test src/lib/*.test.ts"
+    "test": "tsx --test src/lib/*.test.ts",
+    "test:ui": "tsx --test tests/ui.test.ts"
   },
   "dependencies": {
     "@prisma/client": "^6.19.3",
