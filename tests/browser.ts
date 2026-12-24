@@ -61,7 +61,11 @@ export async function openBrowser() {
       const exited = new Promise((r) => proc.once("exit", r));
       proc.kill();
       await exited;
-      rmSync(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
+      try {
+        rmSync(profile, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 });
+      } catch {
+        // Chrome's helpers can outlive the parent on Linux; a leftover temp profile must not fail the test.
+      }
     },
   };
 }
