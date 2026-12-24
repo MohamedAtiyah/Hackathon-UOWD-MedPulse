@@ -10,15 +10,20 @@ const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 export async function openBrowser() {
   const bin = process.env.CHROME_PATH ?? (existsSync(MAC_CHROME) ? MAC_CHROME : "google-chrome");
   const profile = mkdtempSync(join(tmpdir(), "medpulse-chrome-"));
-  const args = ["--headless=new", "--remote-debugging-port=0", `--user-data-dir=${profile}`, "about:blank"];
+  const args = ["--headless=new", "--no-first-run", "--disable-gpu", "--disable-dev-shm-usage", "--remote-debugging-port=0", `--user-data-dir=${profile}`, "about:blank"];
   if (process.env.CI) args.unshift("--no-sandbox"); // runner kernels block Chrome's sandbox; only localhost is loaded
-  const proc = spawn(bin, args, { stdio: "ignore" });
+  const proc = spawn(bin, args, { stdio: ["ignore", "ignore", "pipe"] });
   let failed: Error | undefined;
+  let stderr = "";
   proc.on("error", (e) => (failed = e));
+  proc.stderr.on("data", (d) => (stderr = (stderr + d).slice(-2000)));
 
   const portFile = join(profile, "DevToolsActivePort");
   for (let i = 0; !existsSync(portFile) || !readFileSync(portFile, "utf8").includes("\n"); i++) {
-    if (failed || i > 100) throw new Error(`Chrome did not start (${bin}). Set CHROME_PATH.`);
+    if (failed || proc.exitCode !== null || i > 300) {
+      proc.kill("SIGKILL"); // a live child keeps the test run open forever
+      throw new Error(`Chrome did not start (${bin}). Set CHROME_PATH.\n${failed?.message ?? stderr}`);
+    }
     await sleep(100);
   }
   const port = readFileSync(portFile, "utf8").split("\n")[0];

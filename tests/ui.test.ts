@@ -37,7 +37,7 @@ test("patient record renders", async () => {
   await page(`/patients/${first.id}`, first.name, "Live diagnostic flags");
 });
 
-test("admit a patient, then triage them by clicking through", async () => {
+test("admit a patient, then triage them by clicking through", { timeout: 90_000 }, async () => {
   const name = `UI Test ${Date.now()}`;
   const browser = await openBrowser();
   // React must have attached its handlers, or a click does a plain browser submit.
