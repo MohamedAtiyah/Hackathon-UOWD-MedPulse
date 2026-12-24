@@ -100,7 +100,7 @@ More detail: [ARCHITECTURE.md](ARCHITECTURE.md).
 | Command | Purpose |
 |---|---|
 | `npm run dev` / `npm run build` / `npm start` | Develop / production build / serve |
-| `npm run test:ui` | Smoke-test every screen of the built app (after `npm run build`) |
+| `npm run test:ui` | Render-check every screen and click through admit → triage on the built app (after `npm run build`; needs Chrome) |
 | `npm test` | Unit tests for risk, triage, negation, SOAP, booking, insights (`node:test`) |
 | `npm run typecheck` · `npm run lint` | `tsc --noEmit` · ESLint |
 | `npm run db:push && npm run db:seed` | Sync the schema and restore the clean demo data |
