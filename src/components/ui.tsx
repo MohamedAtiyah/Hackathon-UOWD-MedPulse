@@ -100,9 +100,9 @@ export function Card({
   className?: string;
 }) {
   return (
-    <section className={cx("rounded-xl border border-zinc-200/90 bg-white shadow-[0_1px_3px_rgba(0,0,0,0.04)] transition-all duration-200 hover:shadow-md", className)}>
+    <section className={cx("rounded-2xl border border-zinc-200 bg-white", className)}>
       {(title || action) && (
-        <header className="flex items-center justify-between gap-3 rounded-t-xl border-b border-zinc-200/70 bg-zinc-50/60 px-5 py-3">
+        <header className="flex items-center justify-between gap-3 border-b border-zinc-100 px-5 py-3.5">
           {title && <h2 className="text-sm font-semibold tracking-tight text-zinc-900">{title}</h2>}
           {action}
         </header>
@@ -110,6 +110,11 @@ export function Card({
       <div className="p-5">{children}</div>
     </section>
   );
+}
+
+/** One bordered panel; the 1px gap over a grey ground draws the dividers at any column count. */
+export function StatStrip({ children, className }: { children: ReactNode; className?: string }) {
+  return <div className={cx("mb-8 grid gap-px overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-200", className)}>{children}</div>;
 }
 
 export function StatTile({
@@ -125,10 +130,10 @@ export function StatTile({
 }) {
   const toneText = { slate: "text-zinc-900", red: "text-red-600", orange: "text-orange-600", teal: "text-teal-700", purple: "text-purple-700" }[tone];
   return (
-    <div className="rounded-xl border border-zinc-200/90 bg-white p-4 shadow-[0_1px_3px_rgba(0,0,0,0.04)] transition-all duration-200 hover:shadow-md">
-      <p className="text-[11px] font-medium uppercase tracking-wider text-zinc-600">{label}</p>
-      <p className={cx("mt-1.5 text-3xl font-semibold tracking-tight tabular-nums", toneText)}>{value}</p>
-      {hint && <p className="mt-1 text-xs text-zinc-600">{hint}</p>}
+    <div className="bg-white px-5 py-4">
+      <p className={cx("text-3xl font-semibold tracking-tight tabular-nums", toneText)}>{value}</p>
+      <p className="mt-0.5 text-sm text-zinc-700">{label}</p>
+      {hint && <p className="mt-0.5 text-xs text-zinc-500">{hint}</p>}
     </div>
   );
 }
@@ -160,7 +165,7 @@ function out(n: number | undefined, lo: number, hi: number) {
 
 export function VitalsGrid({ vitals, compact = false }: { vitals: Vitals; compact?: boolean }) {
   return (
-    <dl className={cx("grid gap-2", compact ? "grid-cols-3 sm:grid-cols-6" : "grid-cols-2 sm:grid-cols-3 lg:grid-cols-6")}>
+    <dl className={cx("grid gap-2", compact ? "grid-cols-3" : "grid-cols-2 sm:grid-cols-3")}>
       {VITAL_DEFS.map((d) => {
         const value = d.value(vitals);
         const bad = value != null && d.abnormal(vitals);
@@ -172,7 +177,7 @@ export function VitalsGrid({ vitals, compact = false }: { vitals: Vitals; compac
               bad ? "border-red-200 bg-red-50" : "border-zinc-200/80 bg-zinc-50/70",
             )}
           >
-            <dt className="text-[11px] font-medium uppercase tracking-wider text-zinc-600">{d.label}</dt>
+            <dt className="text-xs text-zinc-600">{d.label}</dt>
             <dd className={cx("font-semibold tabular-nums", compact ? "text-sm" : "text-lg", bad ? "text-red-700" : "text-zinc-900")}>
               {value ?? "—"}
               {!compact && value != null && <span className="ml-1 text-xs font-normal text-zinc-600">{d.unit}</span>}

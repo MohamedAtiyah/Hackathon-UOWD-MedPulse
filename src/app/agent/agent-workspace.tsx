@@ -96,8 +96,8 @@ export function AgentWorkspace({ patients, initialPatientId }: { patients: Patie
       <div className="lg:sticky lg:top-6">
         <Card title="Scenario input">
           <div className="mb-4">
-            <p className="mb-2 text-xs font-medium uppercase tracking-wide text-zinc-600">Quick-fill scenarios</p>
-            <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+            <p className="mb-2 text-sm font-medium text-zinc-700">Example scenarios</p>
+            <div className="grid grid-cols-2 gap-2">
               {PRESETS.map((p) => {
                 const match = patients.find((x) => x.name.toLowerCase().includes(p.patient.toLowerCase()));
                 return (
@@ -106,10 +106,10 @@ export function AgentWorkspace({ patients, initialPatientId }: { patients: Patie
                     type="button"
                     disabled={!match || running}
                     onClick={() => match && (setPatientId(match.id), setText(p.text))}
-                    className={`rounded-lg border border-zinc-200/80 bg-white px-3 py-2 text-left text-sm shadow-[0_1px_2px_rgb(0_0_0/0.04)] transition-colors hover:border-teal-400 hover:bg-teal-50/60 disabled:cursor-not-allowed disabled:opacity-50 ${focus}`}
+                    className={`rounded-lg border border-zinc-200/80 bg-white px-3 py-2 text-left text-sm transition-colors hover:border-teal-400 hover:bg-teal-50/60 disabled:cursor-not-allowed disabled:opacity-50 ${focus}`}
                   >
-                    <span className="flex items-center gap-2 font-medium text-zinc-900">
-                      <span className={`size-2 shrink-0 rounded-full ${p.dot}`} aria-hidden />
+                    <span className="flex items-start gap-2 text-xs font-medium text-zinc-900">
+                      <span className={`mt-1 size-2 shrink-0 rounded-full ${p.dot}`} aria-hidden />
                       {p.title}
                     </span>
                     <span className="block pl-4 text-xs text-zinc-600">{match ? match.name : `${p.patient} (not found)`}</span>
@@ -154,7 +154,7 @@ export function AgentWorkspace({ patients, initialPatientId }: { patients: Patie
             <button
               type="submit"
               disabled={running || !text.trim() || !patientId}
-              className={`inline-flex w-full items-center justify-center gap-2 rounded-lg bg-teal-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-teal-700 active:bg-teal-800 disabled:cursor-not-allowed disabled:opacity-50 ${focus}`}
+              className={`inline-flex w-full items-center justify-center gap-2 rounded-lg bg-teal-700 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-teal-800 active:bg-teal-900 disabled:cursor-not-allowed disabled:opacity-50 ${focus}`}
             >
               {running ? <LoaderCircle className="size-4 animate-spin" aria-hidden /> : <Bot className="size-4" aria-hidden />}
               Run triage agent
@@ -238,7 +238,7 @@ function Results({ r }: { r: AgentResult }) {
                   <p className="text-sm font-medium tracking-tight text-zinc-900">{s.label}</p>
                   <CircleCheck className="size-4 text-emerald-600" aria-label="Done" />
                   <SourceBadge source={s.source} />
-                  <span className="ml-auto font-mono text-xs tabular-nums text-zinc-500">{s.durationMs} ms</span>
+                  <span className="ml-auto font-mono text-xs tabular-nums text-zinc-500">{s.durationMs < 1 ? "<1" : s.durationMs} ms</span>
                 </div>
                 <p className="mt-1 break-words text-sm leading-relaxed text-zinc-600">{s.detail}</p>
               </div>
@@ -269,7 +269,7 @@ function Results({ r }: { r: AgentResult }) {
             href={`/patients/${r.patientId}#${soap.id}`}
             className={`text-sm font-medium text-teal-700 hover:underline ${focus}`}
           >
-            Open patient record →
+            Open patient record
           </Link>
         </div>
       </Card>
@@ -334,7 +334,7 @@ function Results({ r }: { r: AgentResult }) {
         <dl className="space-y-3 text-sm">
           {sections.map(([k, v]) => (
             <div key={k}>
-              <dt className="text-xs font-semibold uppercase tracking-wide text-zinc-600">{k}</dt>
+              <dt className="text-sm font-semibold text-zinc-900">{k}</dt>
               <dd className="mt-0.5 whitespace-pre-line text-zinc-700">{v}</dd>
             </div>
           ))}

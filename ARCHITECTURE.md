@@ -25,7 +25,7 @@ src/app/api/
   patients/route.ts      GET → PatientView[] (by effectiveRiskScore desc) · POST admit → 201 PatientView (risk engine scores on intake)
   patients/[id]/route.ts GET → PatientDetail | 404
   insights/route.ts      GET → Insights
-src/app/ (Phase 2)       page.tsx · patients/[id] · agent · insights
+src/app/ (Phase 2)       page.tsx · patients/[id] · patients/new · agent · insights
 ```
 
 Route handlers stay thin: parse JSON → `parse*Input` (zod) → lib call → `Response.json`. Errors return `{ error: string }` with 400 (validation), 404 (unknown patient) or 500 (logged, generic message). Handlers are uncached by default in Next 16, so every GET reads live SQLite.

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { connection } from "next/server";
-import { Card, PageHeader, SEVERITY_STYLES, SeverityBadge, StatTile, scoreLevel } from "@/components/ui";
+import { Card, PageHeader, SEVERITY_STYLES, SeverityBadge, StatStrip, StatTile, scoreLevel } from "@/components/ui";
 import { getInsights } from "@/lib/insights";
 import { listPatients } from "@/lib/patients";
 import { OUTCOME_STATUSES, URGENCY_LEVELS, type ReadmissionTier, type UrgencyLevel } from "@/lib/types";
@@ -30,13 +30,15 @@ export default async function InsightsPage() {
         subtitle={`Cohort outcome patterns, protocol effectiveness and readmission risk · benchmarks from ${weighted.sampleSize} historical cases + live patients`}
       />
 
-      <div className="mb-6 grid grid-cols-2 gap-3 lg:grid-cols-5">
+      <StatStrip className="grid-cols-2 lg:grid-cols-5">
         <StatTile label="Recovery rate" value={`${weighted.recoveryRate}%`} tone="teal" hint="Weighted by sample size" />
         <StatTile label="30-day readmission" value={`${weighted.readmissionRate}%`} tone="orange" hint="Weighted by sample size" />
         <StatTile label="Avg length of stay" value={`${weighted.avgLengthOfStay} d`} hint="Weighted, days" />
         <StatTile label="Live high-risk" value={totals.highRisk} tone="red" hint={`of ${totals.patients} patients, score ≥ 70`} />
-        <StatTile label="Triage runs" value={totals.triageSessions} />
-      </div>
+        <div className="col-span-2 bg-white lg:col-span-1">
+          <StatTile label="Triage runs" value={totals.triageSessions} />
+        </div>
+      </StatStrip>
 
       <div className="grid gap-4 lg:grid-cols-3">
         <Card title="Recovery vs 30-day readmission by protocol" className="lg:col-span-3">
