@@ -89,7 +89,7 @@ export default async function PatientPage({ params }: { params: Promise<{ id: st
           {p.appointments.length ? (
             <div className="overflow-x-auto">
               <table className="w-full min-w-[32rem] text-left text-sm">
-                <thead className="text-xs uppercase text-zinc-600">
+                <thead className="text-xs text-zinc-600">
                   <tr>
                     <th className="pb-2 pr-3 font-medium">Date</th>
                     <th className="pb-2 pr-3 font-medium">Department</th>
@@ -180,7 +180,7 @@ export default async function PatientPage({ params }: { params: Promise<{ id: st
                       ] as const
                     ).map(([k, v]) => (
                       <div key={k}>
-                        <dt className="text-xs font-semibold uppercase tracking-wide text-zinc-600">{k}</dt>
+                        <dt className="text-sm font-semibold text-zinc-900">{k}</dt>
                         <dd className="mt-0.5 whitespace-pre-line text-zinc-700">{v}</dd>
                       </div>
                     ))}

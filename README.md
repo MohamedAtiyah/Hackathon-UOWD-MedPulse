@@ -35,6 +35,7 @@ The [live demo](https://mohamedatiyah.github.io/Hackathon-UOWD-MedPulse/) is a b
 | Capability | Route | What it does |
 |---|---|---|
 | **Diagnostic support**: flag risks/conditions from patient data and imaging | `/` Command Centre, `/patients/[id]` | Re-scores every patient on load from vitals plus documented findings (sepsis/SIRS, ACS markers, hypoxaemia, lactate, imaging red flags). Each flag shows the rule and value that triggered it. |
+| **Admit a patient**: score a new record on intake | `/patients/new` | Form over `POST /api/patients`; the rule engine flags vitals and findings before the record is first shown. |
 | **Agentic AI assistant**: triage symptoms, book appointments, summarise SOAP notes | `/agent` Triage Studio | One input runs a 5-step traced agent: safety floor → negation-aware triage → SOAP + ICD-10 → specialist booking → saved to the record. Four one-click scenarios. |
 | **Clinical insights**: spot patterns in patient outcomes | `/insights` Outcomes Insights | Protocol recovery vs 30-day readmission, readmission risk clusters, length of stay, live urgency mix, department load and risk distribution. |
 
@@ -70,7 +71,7 @@ flowchart LR
 
 | Layer | Files | Notes |
 |---|---|---|
-| UI | `src/app/**/page.tsx`, `src/components/ui.tsx` | Server Components read the DB through `src/lib` directly. Only the Triage Studio form is a client component. |
+| UI | `src/app/**/page.tsx`, `src/components/ui.tsx` | Server Components read the DB through `src/lib` directly. The Triage Studio and admit forms are client components. |
 | API | `src/app/api/{agent,patients,insights}` | Thin handlers that parse, validate with zod, call lib and return JSON. 400/404/500 with `{ error }`. |
 | Agent | `src/lib/agent.ts` | Orchestrates risk → triage → SOAP → booking, then writes TriageSession, SoapNote and Appointment and updates the patient in one transaction. |
 | Rules | `src/lib/risk.ts`, `triage.ts`, `text.ts`, `soap.ts`, `booking.ts` | Deterministic, explainable, offline. |
